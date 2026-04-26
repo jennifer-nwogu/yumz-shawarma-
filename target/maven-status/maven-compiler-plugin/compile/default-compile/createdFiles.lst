@@ -1,0 +1,8 @@
+com\shawarma\Inventory.class
+com\shawarma\Order.class
+com\shawarma\ConsoleView.class
+com\shawarma\Main.class
+com\shawarma\SalesService.class
+com\shawarma\Customer.class
+com\shawarma\ItemFactory.class
+com\shawarma\Item.class
