@@ -15,8 +15,8 @@ app.get('/', (req, res) => {
     res.render('index');
 });
 
-app.get('/inventory', (req, res) => {
-    const inventory = db.getInventory();
+app.get('/inventory', async (req, res) => {
+    const inventory = await db.getInventory();
     res.render('inventory', { inventory });
 });
 
@@ -26,17 +26,18 @@ app.post('/inventory/add', async (req, res) => {
     res.redirect('/inventory');
 });
 
-app.get('/sales', (req, res) => {
-    const inventory = db.getInventory();
+app.get('/sales', async (req, res) => {
+    const inventory = await db.getInventory();
     res.render('sales', { inventory });
 });
 
 app.post('/sales/order', async (req, res) => {
     const { customerId, customerName, customerContact, items } = req.body;
     const orderItems = JSON.parse(items);
-    const inventory = db.getInventory();
+    const inventory = await db.getInventory();
+    const orders = await db.getOrders();
     const order = {
-        id: 'ORD' + (db.getOrders().length + 1),
+        id: 'ORD' + (orders.length + 1),
         customer: { id: customerId, name: customerName, contact: customerContact },
         items: orderItems,
         total: 0,
@@ -55,8 +56,8 @@ app.post('/sales/order', async (req, res) => {
     res.redirect('/orders');
 });
 
-app.get('/orders', (req, res) => {
-    const orders = db.getOrders();
+app.get('/orders', async (req, res) => {
+    const orders = await db.getOrders();
     res.render('orders', { orders });
 });
 
