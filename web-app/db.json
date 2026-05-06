@@ -4,26 +4,56 @@
       "id": "S001",
       "name": "Chicken Shawarma",
       "price": 10,
-      "quantity": 50
+      "quantity": 48
     },
     {
       "id": "S002",
       "name": "Beef Shawarma",
       "price": 12,
-      "quantity": 40
+      "quantity": 39
     },
     {
       "id": "D001",
       "name": "Coke",
       "price": 2,
-      "quantity": 100
+      "quantity": 99
     },
     {
       "id": "SD001",
       "name": "Fries",
       "price": 3,
-      "quantity": 30
+      "quantity": 28
+    },
+    {
+      "id": "2001",
+      "name": "chicken shawarma",
+      "price": 0.34,
+      "quantity": 5
+    },
+    {
+      "id": "12",
+      "name": "chicken shawarma with sausage",
+      "price": 20,
+      "quantity": 99
     }
   ],
-  "orders": []
+  "orders": [
+    {
+      "id": "ORD1",
+      "customer": {
+        "id": "12",
+        "name": "jennifer",
+        "contact": "0794094264"
+      },
+      "items": {
+        "12": 1,
+        "S001": 2,
+        "S002": 1,
+        "D001": 1,
+        "SD001": 2
+      },
+      "total": 60,
+      "date": "2026-04-26T10:24:55.708Z"
+    }
+  ]
 }
